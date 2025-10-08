@@ -1,0 +1,347 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+
+# Rapido Food Delivery App - UI Plan & Cursor Rules
+
+## Design System & Brand Guidelines
+
+### Core Theme
+- **Mode:** Light theme only (white background)
+- **Primary Font:** SF Pro (iOS), Roboto (Android fallback)
+- **Primary Colors:** 
+  - Background: `#FFFFFF`
+  - Primary CTA: `#FFD700` (yellow)
+  - Text Primary: `#1A1A1A`
+  - Text Secondary: `#6C6C6C`
+  - Border/Divider: `#E5E5E5`
+  - Success: `#2ECC71`
+  - Error: `#E74C3C`
+  - Warning: `#F39C12`
+
+### Typography Scale
+- **Heading 1:** SF Pro Display, 28px, Bold
+- **Heading 2:** SF Pro Display, 24px, Semibold
+- **Heading 3:** SF Pro Display, 20px, Semibold
+- **Body Large:** SF Pro Text, 16px, Regular
+- **Body Medium:** SF Pro Text, 14px, Regular
+- **Body Small:** SF Pro Text, 12px, Regular
+- **Caption:** SF Pro Text, 11px, Regular
+
+### Spacing System
+- **xs:** 4px
+- **sm:** 8px
+- **md:** 16px
+- **lg:** 24px
+- **xl:** 32px
+- **2xl:** 48px
+
+### Border Radius
+- **Small:** 8px (buttons, cards)
+- **Medium:** 12px (containers)
+- **Large:** 16px (modals, sheets)
+
+## Customer App UI Structure
+
+### 1. Authentication Flow
+```
+├── Splash Screen
+│   └── Rapido logo, clean white background
+├── Welcome Screen
+│   └── Brief intro, "Get Started" CTA
+├── Phone Verification
+│   └── Country code picker, phone input, "Send OTP" button
+├── OTP Verification
+│   └── 6-digit code input, resend option
+└── Social Login Options
+    └── Google/Apple sign-in buttons
+```
+
+### 2. Main Navigation (Bottom Tab Bar)
+```
+├── Home (filled house icon)
+├── Search (magnifying glass icon)
+├── Orders (receipt icon)
+└── Profile (person icon)
+```
+
+### 3. Home Screen Layout
+```
+┌─────────────────────────────────────┐
+│ [Search Bar] [Filter Icon]          │ ← Sticky header
+├─────────────────────────────────────┤
+│ 📍 Current Location ▼               │ ← Location picker
+├─────────────────────────────────────┤
+│ [Horizontal Promotion Banners]      │ ← Optional carousel
+├─────────────────────────────────────┤
+│ Quick Filters: 🍕 🍔 🍜 🥗 ➕        │ ← Category chips
+├─────────────────────────────────────┤
+│ Restaurant Cards (Vertical List):   │
+│ ┌─────────────────────────────────┐ │
+│ │ [Image] Restaurant Name         │ │
+│ │         ⭐4.5 • 25min • $2 fee  │ │
+│ │         Pizza, Italian          │ │
+│ └─────────────────────────────────┘ │
+│ [More restaurant cards...]          │
+└─────────────────────────────────────┘
+```
+
+### 4. Restaurant Detail Screen
+```
+┌─────────────────────────────────────┐
+│ [Hero Image] [❤ Save] [← Back]      │
+├─────────────────────────────────────┤
+│ Restaurant Name                     │
+│ ⭐ 4.5 (120 reviews) • 25-30min     │
+│ 📍 0.8km away • $2.50 delivery      │
+├─────────────────────────────────────┤
+│ [Info] [Reviews] [Menu] ← Tabs      │
+├─────────────────────────────────────┤
+│ Menu Categories (Sticky):           │
+│ [Appetizers] [Mains] [Desserts]     │
+├─────────────────────────────────────┤
+│ Menu Items:                         │
+│ ┌─────────────────────────────────┐ │
+│ │ [Image] Item Name          $12  │ │
+│ │         Description...      [+] │ │
+│ └─────────────────────────────────┘ │
+└─────────────────────────────────────┘
+```
+
+### 5. Cart & Checkout
+```
+Cart Screen:
+┌─────────────────────────────────────┐
+│ Your Order from [Restaurant]        │
+├─────────────────────────────────────┤
+│ [Item image] Item Name         $12  │
+│              Quantity: [-] 2 [+]    │
+│              Remove                 │
+├─────────────────────────────────────┤
+│ [Add more items from restaurant]    │
+├─────────────────────────────────────┤
+│ Order Summary:                      │
+│ Subtotal                      $24   │
+│ Delivery Fee                  $2.50 │
+│ Tax                          $1.50  │
+│ Total                        $28    │
+├─────────────────────────────────────┤
+│ [Proceed to Checkout] (Green CTA)   │
+└─────────────────────────────────────┘
+
+Checkout Screen:
+┌─────────────────────────────────────┐
+│ Delivery Address                    │
+│ [📍 Selected address] [Change]      │
+├─────────────────────────────────────┤
+│ Payment Method                      │
+│ [💳 Card ending 1234] [Change]      │
+├─────────────────────────────────────┤
+│ Delivery Instructions (Optional)    │
+│ [Text input field]                  │
+├─────────────────────────────────────┤
+│ Order Total: $28                    │
+│ [Place Order] (Large green button)  │
+└─────────────────────────────────────┘
+```
+
+### 6. Order Tracking Screen
+```
+┌─────────────────────────────────────┐
+│ [Google Maps view with pins]        │ ← Real-time map
+│ 📍 Restaurant → 🚗 Driver → 🏠 You  │
+├─────────────────────────────────────┤
+│ Order Status: "Driver on the way"   │
+│ ETA: 15 minutes                     │
+├─────────────────────────────────────┤
+│ Driver Info:                        │
+│ [Avatar] John D. ⭐4.8             │
+│ [📞 Call] [💬 Chat]                │
+├─────────────────────────────────────┤
+│ Order Details (Expandable):         │
+│ Order #1234 • Restaurant Name       │
+│ 2x Item Name • Total: $28           │
+└─────────────────────────────────────┘
+```
+
+### 7. Profile Screen
+```
+┌─────────────────────────────────────┐
+│ [Avatar] User Name                  │
+│         user@email.com              │
+│         [Edit Profile]              │
+├─────────────────────────────────────┤
+│ Menu Options:                       │
+│ 📋 Order History                    │
+│ 📍 Saved Addresses                  │
+│ 💳 Payment Methods                  │
+│ 🎫 Coupons & Offers                 │
+│ ⚙️  Settings                        │
+│ ❓ Help & Support                   │
+│ 🚪 Logout                           │
+└─────────────────────────────────────┘
+```
+
+## Restaurant App UI Structure
+
+### 1. Restaurant Dashboard
+```
+┌─────────────────────────────────────┐
+│ Welcome back, [Restaurant Name]!    │
+├─────────────────────────────────────┤
+│ Today's Stats:                      │
+│ 📊 12 Orders • $340 Revenue         │
+│ ⏱️ Avg prep: 18min • ⭐ 4.6 rating  │
+├─────────────────────────────────────┤
+│ [🔴 Offline] [🟢 Online] Toggle     │
+├─────────────────────────────────────┤
+│ Bottom Navigation:                  │
+│ [📦 Orders] [🍽️ Menu] [📊 Stats]    │
+└─────────────────────────────────────┘
+```
+
+### 2. Order Management
+```
+┌─────────────────────────────────────┐
+│ Incoming Orders (3)                 │
+├─────────────────────────────────────┤
+│ Order Cards:                        │
+│ ┌─────────────────────────────────┐ │
+│ │ Order #1234 • 2 items • $24    │ │
+│ │ Customer: John D. • 12:30 PM    │ │
+│ │ [❌ Reject] [✅ Accept] (30s)   │ │
+│ └─────────────────────────────────┘ │
+├─────────────────────────────────────┤
+│ Accepted Orders:                    │
+│ [Preparing] [Ready] [Picked Up]     │
+└─────────────────────────────────────┘
+```
+
+## Delivery Partner App UI Structure
+
+### 1. Driver Dashboard
+```
+┌─────────────────────────────────────┐
+│ [Google Maps - full screen]         │ ← Shows nearby delivery requests
+├─────────────────────────────────────┤
+│ Status: [🔴 Offline] [🟢 Online]    │
+│ Today: $45.20 • 6 deliveries       │
+├─────────────────────────────────────┤
+│ Available Delivery (popup):         │
+│ Restaurant → Customer               │
+│ Distance: 2.1km • Pay: $8.50        │
+│ [❌ Decline] [✅ Accept]             │
+└─────────────────────────────────────┘
+```
+
+## Component Library for Flutter
+
+### Buttons
+```dart
+// Primary CTA Button
+ElevatedButton(
+  style: ElevatedButton.styleFrom(
+    backgroundColor: Color(0xFFFFD700), // Yellow primary
+    foregroundColor: Color(0xFF1A1A1A), // Dark text on yellow
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    minimumSize: Size(double.infinity, 48),
+  ),
+)
+
+// Secondary Button
+OutlinedButton(
+  style: OutlinedButton.styleFrom(
+    side: BorderSide(color: Color(0xFFFFD700)),
+    foregroundColor: Color(0xFFFFD700),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+  ),
+)
+```
+
+### Cards
+```dart
+Container(
+  decoration: BoxDecoration(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(12),
+    boxShadow: [
+      BoxShadow(
+        color: Colors.black.withOpacity(0.08),
+        blurRadius: 8,
+        offset: Offset(0, 2),
+      ),
+    ],
+  ),
+  padding: EdgeInsets.all(16),
+)
+```
+
+### Input Fields
+```dart
+TextFormField(
+  decoration: InputDecoration(
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: Color(0xFFE5E5E5)),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(8),
+      borderSide: BorderSide(color: Color(0xFFFFD700)),
+    ),
+    contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+  ),
+)
+```
+
+## Cursor Generation Rules
+
+When generating Flutter code for Rapido:
+
+1. **Always use the defined color palette and typography**
+2. **Default to ListView.builder for scrollable content**
+3. **Use proper Flutter Material Design widgets**
+4. **Include proper padding/margins using the spacing system**
+5. **Make buttons full-width for CTAs, with 48px height minimum**
+6. **Use Container with BoxShadow for cards**
+7. **Include loading states and error handling**
+8. **Add proper form validation**
+9. **Use proper image placeholders with BoxFit.cover**
+10. **Include accessibility features (semanticLabel, etc.)**
+
+### Screen Structure Template
+```dart
+class ExampleScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        title: Text(
+          'Screen Title',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF1A1A1A),
+          ),
+        ),
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Column(
+            children: [
+              // Screen content here
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+```
+
+Start generating Flutter screens using this UI plan and design system!
