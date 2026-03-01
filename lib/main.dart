@@ -1,89 +1,75 @@
+// lib/main.dart
+// ─────────────────────────────────────────────────────────────
+//  Sahel — Street Food Delivery App
+//  Entry point: wires providers, routes, and theme
+// ─────────────────────────────────────────────────────────────
 import 'package:flutter/material.dart';
-import 'package:device_preview/device_preview.dart';
-import 'package:flutter/foundation.dart';
-import 'theme/app_theme.dart';
-import 'screens/auth/splash_screen.dart';
-import 'screens/auth/welcome_screen.dart';
-import 'screens/auth/phone_verification_screen.dart';
-import 'screens/auth/otp_verification_screen.dart';
-import 'screens/main/main_navigation.dart';
-import 'screens/restaurant/restaurant_detail_screen.dart';
-import 'screens/cart/cart_screen.dart';
-import 'screens/cart/checkout_screen.dart';
-import 'screens/order/order_tracking_screen.dart';
+import 'package:provider/provider.dart';
+
+import 'core/app_theme.dart';
+import 'viewmodels/auth_viewmodel.dart';
+import 'viewmodels/customer_viewmodel.dart';
+import 'viewmodels/home_viewmodel.dart';
+import 'views/auth/splash_view.dart';
+import 'views/auth/login_view.dart';
+import 'views/auth/register_view.dart';
+import 'views/auth/role_selection_view.dart';
+import 'views/customer/location_setup_view.dart';
+import 'views/customer/home_view.dart';
 
 void main() {
-  runApp(
-    DevicePreview(
-      enabled: !kReleaseMode, // Only enable in debug mode
-      builder: (context) => const RapidoApp(),
-    ),
-  );
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const SahelApp());
 }
 
-class RapidoApp extends StatelessWidget {
-  const RapidoApp({Key? key}) : super(key: key);
+class SahelApp extends StatelessWidget {
+  const SahelApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Rapido - Food Delivery',
-      theme: AppTheme.lightTheme,
-      debugShowCheckedModeBanner: false,
-      useInheritedMediaQuery: true,
-      locale: DevicePreview.locale(context),
-      builder: DevicePreview.appBuilder,
-      initialRoute: '/',
-      onGenerateRoute: (settings) {
-        switch (settings.name) {
-          case '/':
-            return MaterialPageRoute(
-              builder: (_) => const SplashScreen(),
-            );
-          case '/welcome':
-            return MaterialPageRoute(
-              builder: (_) => const WelcomeScreen(),
-            );
-          case '/phone-verification':
-            return MaterialPageRoute(
-              builder: (_) => const PhoneVerificationScreen(),
-            );
-          case '/otp-verification':
-            return MaterialPageRoute(
-              builder: (_) => OTPVerificationScreen(
-                phoneNumber: settings.arguments as String? ?? '',
-              ),
-            );
-          case '/main':
-            return MaterialPageRoute(
-              builder: (_) => const MainNavigation(),
-            );
-          case '/restaurant-detail':
-            return MaterialPageRoute(
-              builder: (_) => RestaurantDetailScreen(
-                restaurant: settings.arguments as Map<String, dynamic>? ?? {},
-              ),
-            );
-          case '/cart':
-            return MaterialPageRoute(
-              builder: (_) => const CartScreen(),
-            );
-          case '/checkout':
-            return MaterialPageRoute(
-              builder: (_) => const CheckoutScreen(),
-            );
-          case '/order-tracking':
-            return MaterialPageRoute(
-              builder: (_) => OrderTrackingScreen(
-                orderData: settings.arguments as Map<String, dynamic>?,
-              ),
-            );
-          default:
-            return MaterialPageRoute(
-              builder: (_) => const SplashScreen(),
-            );
-        }
-      },
+    return MultiProvider(
+      providers: [
+        // Auth — top-level provider
+        ChangeNotifierProvider<AuthViewModel>(
+          create: (_) => AuthViewModel(),
+        ),
+        // Customer GPS — depends on AuthViewModel
+        ChangeNotifierProxyProvider<AuthViewModel, CustomerViewModel>(
+          create: (ctx) => CustomerViewModel(ctx.read<AuthViewModel>()),
+          update: (ctx, auth, prev) => prev ?? CustomerViewModel(auth),
+        ),
+        // Home — independent
+        ChangeNotifierProvider<HomeViewModel>(
+          create: (_) => HomeViewModel(),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'Sahel',
+        debugShowCheckedModeBanner: false,
+        theme: SahelTheme.light,
+        initialRoute: '/',
+        onGenerateRoute: (settings) {
+          switch (settings.name) {
+            case '/':
+              return _route(const SplashView());
+            case '/login':
+              return _route(const LoginView());
+            case '/register':
+              return _route(const RegisterView());
+            case '/role-selection':
+              return _route(const RoleSelectionView());
+            case '/location-setup':
+              return _route(const LocationSetupView());
+            case '/home':
+              return _route(const HomeView());
+            default:
+              return _route(const SplashView());
+          }
+        },
+      ),
     );
   }
+
+  MaterialPageRoute<void> _route(Widget page) =>
+      MaterialPageRoute(builder: (_) => page);
 }

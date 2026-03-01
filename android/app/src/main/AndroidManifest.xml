@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="rapido"
+        android:label="sahel"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -30,6 +33,17 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+        <!--
+          Google Maps API Key.
+          TO GET YOUR KEY:
+            1. Go to https://console.cloud.google.com/
+            2. Enable "Maps SDK for Android"
+            3. Create an API key and paste it below
+          Replace YOUR_GOOGLE_MAPS_API_KEY with your real key.
+        -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="YOUR_GOOGLE_MAPS_API_KEY" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
